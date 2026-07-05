@@ -1,0 +1,29 @@
+info:
+  name: New TASKING order
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "type": "TASKING",
+        "payload": {
+          "aoi": "{{$randomCountry}}",
+          "time_window_start": "{{$randomDateRecent}}",
+          "time_window_end": "{{$randomDateFuture}}",
+          "sensor_type": "INFRARED"
+        }
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

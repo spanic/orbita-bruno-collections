@@ -1,0 +1,28 @@
+info:
+  name: New MONITORING order
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "type": "MONITORING",
+        "payload": {
+          "aoi": "{{$randomCountry}}",
+          "cadence": "DAILY",
+          "duration_days": 10
+        }
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
