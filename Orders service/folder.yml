@@ -1,0 +1,26 @@
+info:
+  name: Orders service
+  type: folder
+  seq: 1
+
+request:
+  scripts:
+    - type: tests
+      code: |-
+        const errorCodeRegExp = /^40\d|50\d$/;
+
+        if (!res.getStatus().toString().match(errorCodeRegExp)) {
+          return;
+        }
+
+        test("if error – response has correct format", function () {
+          expect(res.getBody()).to.have.jsonSchema({
+            type: "object",
+            required: ["timestamp", "error_code", "message"],
+            properties: {
+              timestamp: { type: "string", format: "date-time" },
+              error_code: { type: "string" },
+              message: { type: "string" }
+            }
+          });
+        });

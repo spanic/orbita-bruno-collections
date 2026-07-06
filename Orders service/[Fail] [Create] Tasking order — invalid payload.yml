@@ -1,7 +1,7 @@
 info:
-  name: New TASKING order
+  name: ⭕️ [Fail] [Create] Tasking order — invalid payload
   type: http
-  seq: 3
+  seq: 7
 
 http:
   method: POST
@@ -15,12 +15,24 @@ http:
       {
         "type": "TASKING",
         "payload": {
-          "aoi": "{{$randomCountry}}",
+          // "aoi": "{{$randomCountry}}", <-- required payload field is missing
           "time_window_start": "{{$randomDateRecent}}",
           "time_window_end": "{{$randomDateFuture}}",
           "sensor_type": "INFRARED"
         }
       }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body.error_code
+      operator: eq
+      value: INVALID_PAYLOAD
+    - expression: res.body.message
+      operator: eq
+      value: Invalid payload
 
 settings:
   encodeUrl: true

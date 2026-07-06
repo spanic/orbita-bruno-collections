@@ -1,0 +1,72 @@
+info:
+  name: 🟢 [OK] [Create] Tasking order
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "type": "TASKING",
+        "payload": {
+          "aoi": "{{aoi}}",
+          "time_window_start": "{{time_window_start}}",
+          "time_window_end": "{{time_window_end}}",
+          "sensor_type": "{{sensor_type}}"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        bru.setVar("time_window_start", bru.interpolate('{{$randomDateRecent}}'));
+        bru.setVar("time_window_end", bru.interpolate('{{$randomDateFuture}}'));
+        bru.setVar("aoi", bru.interpolate('{{$randomCountry}}'));
+        bru.setVar("sensor_type", "INFRARED");
+    - type: tests
+      code: |-
+        test("schema validation — create monitoring order response", function () {
+          expect(res.getBody()).to.have.jsonSchema({
+            type: "object",
+            required: ["type", "aoi", "price", "time_window_start", "time_window_end", "sensor_type", "created_at", "id"],
+            properties: {
+              type: { type: "string" },
+              aoi: { type: "string" },
+              price: { type: "number" },
+              time_window_start: { type: "string", format: "date-time" },
+              time_window_end: { type: "string", format: "date-time" },
+              created_at: { type: "string", format: "date-time" },
+              sensor_type: { type: "string" },
+              id: { type: "string", format: "uuid" }
+            }
+          });
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.time_window_start
+      operator: eq
+      value: "{{time_window_start}}"
+    - expression: res.body.aoi
+      operator: eq
+      value: "{{aoi}}"
+    - expression: res.body.time_window_end
+      operator: eq
+      value: "{{time_window_end}}"
+    - expression: res.body.type
+      operator: eq
+      value: '"TASKING"'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

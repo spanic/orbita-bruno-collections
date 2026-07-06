@@ -1,0 +1,40 @@
+info:
+  name: ⭕️ [Fail] [Create] Monitoring order — invalid payload
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "type": "MONITORING",
+        "payload": {
+          "aoi": "{{$randomCountry}}",
+          "cadence": "DAILY",
+          "duration_days": -1 // <-- value violates the validation rules
+        }
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body.error_code
+      operator: eq
+      value: INVALID_PAYLOAD
+    - expression: res.body.message
+      operator: eq
+      value: Invalid payload
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

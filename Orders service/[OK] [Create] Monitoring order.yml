@@ -1,0 +1,65 @@
+info:
+  name: 🟢 [OK] [Create] Monitoring order
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "type": "MONITORING",
+        "payload": {
+          "aoi": "{{aoi}}",
+          "cadence": {{cadence}},
+          "duration_days": {{duration_days}}
+        }
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        bru.setVar("duration_days", bru.interpolate('{{$randomInt}}'));
+        bru.setVar("aoi", bru.interpolate('{{$randomCountry}}'));
+        bru.setVar("cadence", "\"DAILY\"");
+    - type: tests
+      code: |-
+        test("schema validation — create monitoring order response", function () {
+          expect(res.getBody()).to.have.jsonSchema({
+            type: "object",
+            required: ["type", "aoi", "price", "cadence", "created_at", "id"],
+            properties: {
+              type: { type: "string" },
+              aoi: { type: "string" },
+              price: { type: "number" },
+              cadence: { type: "string" },
+              created_at: { type: "string", format: "date-time" },
+              id: { type: "string", format: "uuid" }
+            }
+          });
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.cadence
+      operator: eq
+      value: "{{cadence}}"
+    - expression: res.body.duration_days
+      operator: eq
+      value: "{{duration_days}}"
+    - expression: res.body.aoi
+      operator: eq
+      value: "{{aoi}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

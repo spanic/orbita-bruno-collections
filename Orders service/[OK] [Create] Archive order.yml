@@ -1,0 +1,71 @@
+info:
+  name: 🟢 [OK] [Create] Archive order
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "type": "ARCHIVE",
+        "payload": {
+          "aoi": "{{aoi}}",
+          "capture_date": "{{capture_date}}",
+          "sensor_type": "{{sensor_type}}"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        bru.setVar("capture_date", "2026-05-18");
+        bru.setVar("aoi", bru.interpolate('{{$randomCountry}}'));
+        bru.setVar("sensor_type", "INFRARED");
+    - type: after-response
+      code: bru.setVar("new_order_id", res.body.id);
+    - type: tests
+      code: |-
+        test("schema validation — create archive order response", function () {
+          expect(res.getBody()).to.have.jsonSchema({
+            type: "object",
+            required: ["type", "aoi", "price", "capture_date", "sensor_type", "created_at", "id"],
+            properties: {
+              type: { type: "string" },
+              aoi: { type: "string" },
+              price: { type: "number" },
+              capture_date: { type: "string", format: "date" },
+              sensor_type: { type: "string" },
+              created_at: { type: "string", format: "date-time" },
+              id: { type: "string", format: "uuid" }
+            }
+          });
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.aoi
+      operator: eq
+      value: "{{aoi}}"
+    - expression: res.body.sensor_type
+      operator: eq
+      value: "{{sensor_type}}"
+    - expression: res.body.capture_date
+      operator: eq
+      value: "{{capture_date}}"
+    - expression: res.body.type
+      operator: eq
+      value: '"ARCHIVE"'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

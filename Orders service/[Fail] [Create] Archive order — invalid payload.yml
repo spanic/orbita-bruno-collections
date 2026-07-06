@@ -1,7 +1,7 @@
 info:
-  name: New ARCHIVE order
+  name: ⭕️ [Fail] [Create] Archive order — invalid payload
   type: http
-  seq: 1
+  seq: 6
 
 http:
   method: POST
@@ -17,8 +17,21 @@ http:
         "payload": {
           "aoi": "{{$randomCountry}}",
           "capture_date": "{{$randomDatePast}}"
+          // "sensor_type": "INFRARED" <-- required payload field is missing
         }
       }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body.error_code
+      operator: eq
+      value: INVALID_PAYLOAD
+    - expression: res.body.message
+      operator: eq
+      value: Invalid payload
 
 settings:
   encodeUrl: true
