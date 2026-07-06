@@ -4,6 +4,9 @@ info:
   seq: 1
 
 request:
+  variables:
+    - name: port
+      value: "8081"
   scripts:
     - type: tests
       code: |-

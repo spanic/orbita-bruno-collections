@@ -1,0 +1,21 @@
+info:
+  name: 🟢 [OK] [Create] Account
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/accounts"
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": "{{$guid}}"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

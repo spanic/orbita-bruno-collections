@@ -57,6 +57,9 @@ runtime:
     - expression: res.body.aoi
       operator: eq
       value: "{{aoi}}"
+    - expression: res.body.type
+      operator: eq
+      value: '"MONITORING"'
 
 settings:
   encodeUrl: true
