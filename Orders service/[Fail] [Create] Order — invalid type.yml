@@ -1,0 +1,40 @@
+info:
+  name: ⭕️ [Fail] [Create] Order — invalid type
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "type": "ANY",
+        "payload": {
+          "aoi": "{{$randomCountry}}",
+          "cadence": "DAILY",
+          "duration_days": 1
+        }
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body.error_code
+      operator: eq
+      value: UNKNOWN_PRODUCT_TYPE
+    - expression: res.body.message
+      operator: eq
+      value: Unknown product type
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

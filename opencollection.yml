@@ -13,6 +13,11 @@ config:
         username: ""
         password: ""
       bypassProxy: ""
+
+request:
+  headers:
+    - name: X-User-Id
+      value: "1"
 bundled: false
 extensions:
   bruno:

@@ -8,10 +8,7 @@ http:
   url: "{{host}}:{{port}}/accounts"
   body:
     type: json
-    data: |-
-      {
-        "user_id": "{{$guid}}"
-      }
+    data: ""
   auth: inherit
 
 settings:

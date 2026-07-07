@@ -1,0 +1,42 @@
+info:
+  name: ⭕️ [Fail] [Create] Order — missing user
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-User-Id
+      value: ""
+  body:
+    type: json
+    data: |-
+      {
+        "type": "MONITORING",
+        "payload": {
+          "aoi": "{{$randomCountry}}",
+          "cadence": "DAILY",
+          "duration_days": 1
+        }
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body.error_code
+      operator: eq
+      value: MISSING_USER_ID
+    - expression: res.body.message
+      operator: eq
+      value: X-User-Id header is required
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
