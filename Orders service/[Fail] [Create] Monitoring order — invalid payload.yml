@@ -1,11 +1,11 @@
 info:
   name: ⭕️ [Fail] [Create] Monitoring order — invalid payload
   type: http
-  seq: 8
+  seq: 4
 
 http:
   method: POST
-  url: "{{host}}:{{port}}/orders"
+  url: "{{host}}:{{port}}/orders/orders"
   headers:
     - name: Content-Type
       value: application/json

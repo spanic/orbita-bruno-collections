@@ -1,0 +1,26 @@
+info:
+  name: ⭕️ [Fail] [Fetch] Order by ID — incorrect user
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{host}}:{{port}}/orders/orders/{{new_created_order_id}}"
+  headers:
+    - name: X-User-Id
+      value: "{{$randomUUID}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const response = await bru.runRequest("Orders service/[OK] [Create] Archive order");
+
+        bru.setVar("new_created_order_id", response.data.id)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

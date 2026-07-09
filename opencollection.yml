@@ -17,7 +17,27 @@ config:
 request:
   headers:
     - name: X-User-Id
-      value: "1"
+      value: test-user-id-1
+  scripts:
+    - type: tests
+      code: |-
+        const errorCodeRegExp = /^40\d|50\d$/;
+
+        if (!res.getStatus().toString().match(errorCodeRegExp)) {
+          return;
+        }
+
+        test("error response has correct format", function () {
+          expect(res.getBody()).to.have.jsonSchema({
+            type: "object",
+            required: ["timestamp", "error_code", "message"],
+            properties: {
+              timestamp: { type: "string", format: "date-time" },
+              error_code: { type: "string" },
+              message: { type: "string" }
+            }
+          });
+        });
 bundled: false
 extensions:
   bruno:

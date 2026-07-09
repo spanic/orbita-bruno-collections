@@ -1,0 +1,8 @@
+name: Docker
+variables:
+  - name: host
+    value: localhost
+  - name: orders-service-port
+    value: "8080"
+  - name: payments-service-port
+    value: "8080"

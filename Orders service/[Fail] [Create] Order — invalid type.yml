@@ -1,11 +1,11 @@
 info:
   name: ⭕️ [Fail] [Create] Order — invalid type
   type: http
-  seq: 9
+  seq: 11
 
 http:
   method: POST
-  url: "{{host}}:{{port}}/orders"
+  url: "{{host}}:{{port}}/orders/orders"
   headers:
     - name: Content-Type
       value: application/json

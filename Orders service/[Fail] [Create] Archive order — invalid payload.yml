@@ -1,11 +1,11 @@
 info:
   name: ⭕️ [Fail] [Create] Archive order — invalid payload
   type: http
-  seq: 6
+  seq: 2
 
 http:
   method: POST
-  url: "{{host}}:{{port}}/orders"
+  url: "{{host}}:{{port}}/orders/orders"
   headers:
     - name: Content-Type
       value: application/json

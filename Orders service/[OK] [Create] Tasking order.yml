@@ -1,11 +1,11 @@
 info:
   name: 🟢 [OK] [Create] Tasking order
   type: http
-  seq: 3
+  seq: 5
 
 http:
   method: POST
-  url: "{{host}}:{{port}}/orders"
+  url: "{{host}}:{{port}}/orders/orders"
   headers:
     - name: Content-Type
       value: application/json

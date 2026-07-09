@@ -1,0 +1,32 @@
+info:
+  name: 🟢 [OK] [Create] Account
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/payments/accounts"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        const { getAccountSchemaValidationTest, getXUserIdValidation } = require("./Payments service/payments-service-utils.js");
+
+        test("schema validation — create account response", getAccountSchemaValidationTest);
+
+        test("X-User-Id matches", getXUserIdValidation);
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

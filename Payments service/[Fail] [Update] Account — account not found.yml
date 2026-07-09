@@ -1,0 +1,33 @@
+info:
+  name: ⭕️ [Fail] [Update] Account — account not found
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{host}}:{{port}}/payments/accounts/top-up"
+  headers:
+    - name: X-User-Id
+      value: "{{$randomUUID}}"
+  body:
+    type: json
+    data: '{ "amount": 100 }'
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "404"
+    - expression: res.body.error_code
+      operator: eq
+      value: ACCOUNT_NOT_FOUND
+    - expression: res.body.message
+      operator: eq
+      value: Account not found
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

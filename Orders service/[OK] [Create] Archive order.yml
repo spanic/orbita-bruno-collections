@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{host}}:{{port}}/orders"
+  url: "{{host}}:{{port}}/orders/orders"
   headers:
     - name: Content-Type
       value: application/json
@@ -28,8 +28,6 @@ runtime:
         bru.setVar("capture_date", "2026-05-18");
         bru.setVar("aoi", bru.interpolate('{{$randomCountry}}'));
         bru.setVar("sensor_type", "INFRARED");
-    - type: after-response
-      code: bru.setVar("new_order_id", res.body.id);
     - type: tests
       code: |-
         test("schema validation — create archive order response", function () {
